@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amul Scroll Animation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-container": "#ff8b9c",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#4757b0",
+                        "on-primary-fixed-variant": "#2e3e97",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-container": "#87002e",
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed-dim": "#ffb2bb",
+                        "inverse-primary": "#bbc3ff",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-fixed-variant": "#910032",
+                        "on-surface-variant": "#454652",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary-fixed": "#380a1a",
+                        "surface-container": "#edeeef",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#dee0ff",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#767683",
+                        "secondary-container": "#ffb1c3",
+                        "on-primary-container": "#9aa8ff",
+                        "outline-variant": "#c6c5d4",
+                        "tertiary": "#5e001e",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed": "#000f5c",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#400012",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed-dim": "#ffb1c3",
+                        "on-background": "#191c1d",
+                        "secondary": "#894c5c",
+                        "on-error-container": "#93000a",
+                        "primary": "#0a1e7b",
+                        "tertiary-fixed": "#ffd9dc",
+                        "secondary-fixed": "#ffd9e0",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#6e3545",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#7b4050",
+                        "primary-container": "#283891",
+                        "inverse-surface": "#2e3132",
+                        "on-error": "#ffffff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit-md": "16px",
+                        "unit-lg": "32px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "unit-xl": "64px",
+                        "unit-sm": "8px",
+                        "container-max": "1280px",
+                        "unit-xs": "4px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "display-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-md": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "display-lg": ["56px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-lg": ["40px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "label-md": ["14px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "headline-lg-mobile": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "headline-md": ["28px", { lineHeight: "1.3", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+    <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4">
+        <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="font-display-lg text-headline-md font-extrabold text-primary">
+                Amul Kool
+            </div>
+            <div class="hidden md:flex gap-unit-lg items-center">
+                <a class="text-primary font-bold border-b-2 border-primary pb-1 hover:opacity-80" href="#">Home</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all hover:scale-105" href="#flavor">Flavor</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all hover:scale-105" href="#benefits">Benefits</a>
+                <a class="text-on-surface-variant hover:text-primary transition-all hover:scale-105" href="#footer">About</a>
+            </div>
+            <div class="flex gap-unit-md items-center">
+                <button class="px-6 py-2 rounded-full bg-primary text-white hover:opacity-90 transition-opacity font-label-md">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+    <div id="scroll-container">
+        <canvas id="animation-canvas"></canvas>
+        <div class="content-overlay">
+            <h1>Amul Kool</h1>
+            <p>The taste of India</p>
+        </div>
+    </div>
+
+    <!-- Flavor Profile (Bento Grid) -->
+    <section class="py-unit-xl px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto bg-surface-container-low rounded-[2rem] my-unit-xl" id="flavor">
+        <div class="text-center mb-unit-lg">
+            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-unit-sm">A Symphony of Taste</h2>
+            <p class="font-body-md text-on-surface-variant max-w-2xl mx-auto">Discover what makes our Rose flavor uniquely refreshing and delightful.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-unit-md">
+            <div class="bg-surface rounded-xl p-unit-lg shadow-sm border border-outline-variant/10 hover:shadow-md transition-all flex flex-col items-center text-center group">
+                <div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-unit-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-on-secondary-container text-3xl">water_drop</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-background mb-2">Pure Milk Goodness</h3>
+                <p class="font-body-md text-on-surface-variant">Sourced from the finest dairy, providing a creamy, rich base that nourishes.</p>
+            </div>
+            <div class="bg-surface rounded-xl p-unit-lg shadow-sm border border-outline-variant/10 hover:shadow-md transition-all flex flex-col items-center text-center group md:-translate-y-4">
+                <div class="w-16 h-16 rounded-full bg-tertiary-container flex items-center justify-center mb-unit-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-on-tertiary text-3xl">local_florist</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-background mb-2">Real Rose Petals</h3>
+                <p class="font-body-md text-on-surface-variant">Infused with the natural essence of rose for an authentic, floral aroma.</p>
+            </div>
+            <div class="bg-surface rounded-xl p-unit-lg shadow-sm border border-outline-variant/10 hover:shadow-md transition-all flex flex-col items-center text-center group">
+                <div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center mb-unit-md group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-on-primary-fixed text-3xl">ac_unit</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-background mb-2">Instant Refreshment</h3>
+                <p class="font-body-md text-on-surface-variant">Served chilled, it's the perfect thirst quencher for a hot summer day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Product View -->
+    <section class="py-unit-xl px-margin-mobile md:px-margin-desktop relative overflow-hidden bg-tertiary-fixed-dim/20">
+        <div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-unit-xl">
+            <div class="md:w-1/2 relative">
+                <div class="absolute inset-0 bg-secondary-fixed blur-3xl opacity-20 rounded-full scale-150"></div>
+                <img alt="Amul Kool Rose with splashes" class="w-full max-w-sm mx-auto object-contain relative z-10 drop-shadow-xl hover:-translate-y-2 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqCvicJxWPsz4puGkvrNQtI50ZmWQezhmSAVz_x3ag9EDfcEgDvotYI8XQYY1qmddkK8OHpRzNOyhMlAll7t2KRWI7RyBL3bAS1gXsfGfpYF8huy_0bUF6p1ZeD1lcuxEYLj_fzNOUTDh0ZrN3D590_O35F8Z0hSFrTcBrRSVGumy8tcPq3cGt4S0zdMPtrm_Ii86oVvj7h2fQt8stjlemOMU2j1FRJ13MhqAd1cDTbZGWbXt7xyVQ39LPWpaULLm_nl4EkhAvi3_2"/>
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-unit-md">Immerse in the Chill</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-unit-lg">
+                    Every sip of Amul Kool Rose is a journey into a cool, floral oasis. The sleek bottle design ensures your beverage stays chilled, preserving the delicate flavors until the last drop.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">check_circle</span>
+                        <span class="font-body-md text-on-surface">Ergonomic Bottle Design</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">check_circle</span>
+                        <span class="font-body-md text-on-surface">Recyclable Packaging</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">check_circle</span>
+                        <span class="font-body-md text-on-surface">Perfect On-the-Go Size</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutritional Benefits -->
+    <section class="py-unit-xl px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="benefits">
+        <div class="flex flex-col md:flex-row gap-unit-xl items-center">
+            <div class="md:w-1/3">
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-unit-sm">Healthy Choices</h2>
+                <p class="font-body-md text-on-surface-variant mb-unit-md">Refreshing doesn't mean compromising on health. Enjoy the goodness.</p>
+            </div>
+            <div class="md:w-2/3 grid grid-cols-2 md:grid-cols-3 gap-unit-sm">
+                <div class="bg-surface-container rounded-lg p-unit-md flex flex-col items-center justify-center text-center">
+                    <span class="material-symbols-outlined text-primary mb-2 text-4xl">fitness_center</span>
+                    <span class="font-label-md text-on-background">Low Fat</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-unit-md flex flex-col items-center justify-center text-center">
+                    <span class="material-symbols-outlined text-tertiary mb-2 text-4xl">bone</span>
+                    <span class="font-label-md text-on-background">Calcium Rich</span>
+                </div>
+                <div class="bg-surface-container rounded-lg p-unit-md flex flex-col items-center justify-center text-center col-span-2 md:col-span-1">
+                    <span class="material-symbols-outlined text-secondary mb-2 text-4xl">bolt</span>
+                    <span class="font-label-md text-on-background">Energy Boost</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-surface-container text-secondary font-body-md text-body-md full-width bg-surface-container-high border-t border-outline-variant/10 mt-unit-xl">
+        <div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-unit-xl max-w-container-max mx-auto gap-unit-md">
+            <div class="font-display-lg text-headline-md font-bold text-primary mb-4 md:mb-0">
+                Amul Kool
+            </div>
+            <div class="flex flex-wrap justify-center gap-unit-md md:gap-unit-lg">
+                <a class="text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors opacity-90 hover:opacity-100 transition-opacity" href="#">About Us</a>
+                <a class="text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors opacity-90 hover:opacity-100 transition-opacity" href="#">Contact</a>
+                <a class="text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors opacity-90 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+                <a class="text-on-surface-variant hover:text-tertiary-fixed-dim transition-colors opacity-90 hover:opacity-100 transition-opacity" href="#">Sustainability</a>
+            </div>
+            <div class="text-on-surface-variant text-sm mt-4 md:mt-0 text-center md:text-right">
+                © 2024 Amul Kool. Refreshment in every drop.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

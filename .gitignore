@@ -1,0 +1,11 @@
+# Temporary files
+server_log.txt
+additional_site/
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code files
+.vscode/

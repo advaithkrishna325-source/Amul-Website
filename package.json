@@ -1,0 +1,12 @@
+{
+  "name": "amul-website",
+  "version": "1.0.0",
+  "description": "Amul Kool Rose Scroll Animation Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
